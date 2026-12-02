@@ -1,0 +1,12 @@
+stages:
+  train:
+    cmd: python -m src.train
+    deps:
+      - src/train.py
+    outs:
+      - data/dataset.csv
+      - artifacts/model.joblib
+      - artifacts/reference.csv
+    metrics:
+      - artifacts/metrics.json:
+          cache: false
